@@ -12,11 +12,12 @@ cd ios
 xcodegen generate
 xcodebuild -project Basil.xcodeproj -scheme Basil -configuration Debug \
   -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-  CODE_SIGNING_ALLOWED=NO build
+  ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
 ```
 
 On an Intel Mac, use `:mobile:linkDebugFrameworkIosX64` and pass
-`KOTLIN_TARGET=iosX64` to xcodebuild. Build the Kotlin framework separately;
+`KOTLIN_TARGET=iosX64 ARCHS=x86_64` to xcodebuild. `ARCHS` must match the Kotlin
+framework, which holds one architecture. Build the framework separately;
 the host has no external build script and keeps Xcode script sandboxing enabled.
 
 The simulator uses the local backend at `http://127.0.0.1:8787`. The initial
@@ -24,8 +25,8 @@ host targets iOS 17. Apple suggestions are gated to iOS 26 and eligible devices
 with a ready model, supported locale, and Apple Intelligence enabled. iOS share extension, physical-device
 configuration, signing, and release packaging also remain work.
 
-Windows cannot compile or run this target. The macOS CI job is configured but
-has not been executed remotely. See the [product plan](../docs/app-plan.md).
+Windows cannot compile or run this target. The macOS CI job builds it for the
+simulator but does not run it. See the [product plan](../docs/app-plan.md).
 
 The recipe browser uses a Kotlin WKWebView bridge and shares the browser toolbar
 and capture logic with Android. It supports navigation and on-demand rendered
