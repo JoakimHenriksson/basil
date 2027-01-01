@@ -25,7 +25,7 @@ import platform.darwin.NSObject
                         request.automaticallyDetectsLanguage = true
                         val value = withContext(Dispatchers.Default) {
                             val cgImage = requireNotNull(image?.CGImage)
-                            val handler = VNImageRequestHandler(cgImage = cgImage, options = emptyMap<Any?, Any>())
+                            val handler = VNImageRequestHandler(cGImage = cgImage, options = emptyMap<Any?, Any>())
                             check(handler.performRequests(listOf(request), error = null))
                             request.results?.filterIsInstance<VNRecognizedTextObservation>()?.mapNotNull { it.topCandidates(1uL).filterIsInstance<VNRecognizedText>().firstOrNull()?.string }?.joinToString("\n").orEmpty()
                         }

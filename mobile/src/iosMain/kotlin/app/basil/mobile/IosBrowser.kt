@@ -36,7 +36,7 @@ actual fun BrowserSurface(state: BrowserState, modifier: Modifier, onCapture: (C
             }
             override fun webView(webView: WKWebView, decidePolicyForNavigationAction: WKNavigationAction, decisionHandler: (WKNavigationActionPolicy) -> Unit) {
                 val scheme = decidePolicyForNavigationAction.request.URL?.scheme
-                decisionHandler(if (scheme == "https" || scheme == "about") WKNavigationActionPolicyAllow else WKNavigationActionPolicyCancel)
+                decisionHandler(if (scheme == "https" || scheme == "about") WKNavigationActionPolicy.WKNavigationActionPolicyAllow else WKNavigationActionPolicy.WKNavigationActionPolicyCancel)
             }
         }
     }
