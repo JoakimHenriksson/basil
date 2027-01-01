@@ -1,8 +1,8 @@
 # Basil development workflow
 
-Basil follows the worktree conventions in `~/src/cogitatibus/AGENTS.md` and
-`CLAUDE.md`: a bare repository at the workspace root, a reference checkout at
-`main/`, and branch worktrees whose directories match their branch names.
+Basil follows the worktree conventions in `~/src/cogitatibus/AGENTS.md`: a bare
+repository at the workspace root, a reference checkout at `main/`, and branch
+worktrees whose directories match their branch names.
 
 ## Workspace layout
 
@@ -10,7 +10,6 @@ Basil follows the worktree conventions in `~/src/cogitatibus/AGENTS.md` and
 ~/src/basil/
   .git/                    Bare Git repository
   AGENTS.md                Workspace agent instructions
-  CLAUDE.md                Matching workspace instructions
   main/                    Reference worktree for main
   feature/
     app-plan/              Current planning worktree
@@ -25,17 +24,19 @@ Basil follows the worktree conventions in `~/src/cogitatibus/AGENTS.md` and
     <name>/                Future feature worktrees
   bugfix/
     <name>/                Created when a bug fix needs a worktree
+  refactor/
+    <name>/                Created when restructuring needs a worktree
   release/
     <name>/                Created when preparing a release
 ```
 
-`bugfix/` and `release/` are conventions; Git creates their directories when
-the first corresponding worktree is added. Each worktree contains the complete
-project. Do not nest one worktree inside another.
+`bugfix/`, `refactor/`, and `release/` are conventions; Git creates their
+directories when the first corresponding worktree is added. Each worktree contains
+the complete project. Do not nest one worktree inside another.
 
-The root instruction files apply when an agent starts at `~/src/basil`.
-Copies within the planning worktree are intended to be versioned so they travel
-with the project. Keep both instruction formats aligned when the workflow changes.
+`AGENTS.md` is versioned with the project. The copy at `~/src/basil` applies when
+an agent starts there and is not versioned; refresh it from `main/AGENTS.md`
+whenever the versioned file changes on `main`.
 
 ## Creating a worktree
 
@@ -50,7 +51,8 @@ git worktree list
 
 Choose one scoped branch per task, then run project commands from that worktree.
 `main/` is read-only for reference. Do not check out, edit, merge, or commit there.
-The user owns all integration into `main`, including fast-forward merges.
+The user owns all integration into `main`, including fast-forward merges, except
+for a request the user ships with `/ship-it`.
 
 ## Starting an empty repository
 

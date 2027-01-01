@@ -1,7 +1,8 @@
 # Basil
 
 Pantry tracker, recipe keeper, shopping planner, and grocery budget tracker.
-Kotlin backend, native Android and iOS frontends, Gemini, and Apple Intelligence.
+Kotlin backend, shared Kotlin Multiplatform UI with thin Android and iOS hosts,
+Gemini, and Apple Intelligence.
 
 ## Worktree workflow
 
@@ -19,14 +20,12 @@ Hierarchies:
 
 - `bugfix/<name>` for bug fixes.
 - `feature/<name>` for features and planning.
+- `refactor/<name>` for restructuring without behaviour changes.
 - `release/<name>` for release preparation.
 
 The `main/` worktree tracks `main` and is read-only for reference.
-The user owns all integration to `main`.
-
-For an empty repository with no initial commit, create the first worktree
-with `git worktree add --orphan -b feature/app-plan feature/app-plan`.
-The normal command becomes available after the user establishes `main`.
+The user owns all integration to `main`. The one exception is `/ship-it`: when
+the user starts it, the agent may merge that one request once it is green.
 
 ## Project boundaries
 
@@ -48,7 +47,13 @@ recipe matching, and financial totals must remain deterministic.
 
 ## Verification
 
-Run the checks appropriate to each changed component once its tooling exists.
-Android and backend checks use the pinned Gradle wrapper. iOS checks require
-macOS and Xcode. Documentation-only work requires checking links and formatting.
-Do not report application tests as passing before an application exists.
+Run the checks for each changed component with the pinned Gradle wrapper, from
+the worktree root. For the backend, shared UI, and Android together:
+
+```sh
+./gradlew :backend:test :mobile:testDebugUnitTest :android:assembleDebug
+```
+
+iOS checks require macOS and Xcode; see `ios/README.md`. Documentation-only work
+requires checking links and formatting. Report only checks that were actually
+run, and name any that were skipped.
