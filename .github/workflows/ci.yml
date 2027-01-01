@@ -24,7 +24,8 @@ jobs:
       - run: brew install xcodegen
       - name: Build Kotlin and iOS host
         run: |
-          if [ "$(uname -m)" = "arm64" ]; then
+          arch=$(uname -m)
+          if [ "$arch" = "arm64" ]; then
             target=iosSimulatorArm64
             task=linkDebugFrameworkIosSimulatorArm64
           else
@@ -34,4 +35,4 @@ jobs:
           bash gradlew ":mobile:$task"
           cd ios
           xcodegen generate
-          xcodebuild -project Basil.xcodeproj -scheme Basil -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' "KOTLIN_TARGET=$target" CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project Basil.xcodeproj -scheme Basil -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' "KOTLIN_TARGET=$target" "ARCHS=$arch" CODE_SIGNING_ALLOWED=NO build
